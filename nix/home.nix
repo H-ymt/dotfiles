@@ -74,6 +74,9 @@ in
     infisical
     gdrive
     wp-cli
+    # bunny.net の CLI（コマンド名は bunny）。安定版に未収録のため unstable から取る。
+    # スキル（nix/skills.nix の bunny-cli）と版を揃える
+    pkgsUnstable.bunny
 
     # --- その他 ---
     btop
