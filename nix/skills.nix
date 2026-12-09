@@ -113,6 +113,16 @@ let
           hash = "sha256-aa1oxfN/310nNKnurTyKh5RsaFmgEOKf5n2DFm0vtKk=";
         }
       }/.agents/skills/hunk-review";
+      # agents.nix 未収録。CLI（home.nix の pkgsUnstable.bunny）と同じ版に揃え、
+      # CLI を上げるときは rev と hash も上げる。
+      bunny-cli = "${
+        pkgs.fetchFromGitHub {
+          owner = "BunnyWay";
+          repo = "cli";
+          rev = "67a2a966c2771cb56f099d04635e18fa7d6abc49"; # v0.21.1
+          hash = "sha256-+AvtyONO8/TDDzSUHfBxIDj+vanP0FNsRBp+2tvUdII=";
+        }
+      }/skills/bunny-cli";
       inherit (github.yusukebe.ax) ax;
       inherit (github.github.gh-stack) gh-stack;
       inherit (github.nanaism.yomiyasu) yomiyasu;
