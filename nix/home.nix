@@ -51,7 +51,15 @@ in
     git-filter-repo
     gitleaks
     lazygit
-    lefthook
+    # Git フックは PATH の lefthook を node_modules のものより先に使う。
+    # npm で版を固定したプロジェクトではその版を、それ以外ではこの版を使う
+    (writeShellScriptBin "lefthook" ''
+      root="$(git rev-parse --show-toplevel 2>/dev/null)"
+      if [ -n "$root" ] && [ -x "$root/node_modules/.bin/lefthook" ]; then
+        exec "$root/node_modules/.bin/lefthook" "$@"
+      fi
+      exec ${lefthook}/bin/lefthook "$@"
+    '')
 
     # --- エディタ ---
     neovim
