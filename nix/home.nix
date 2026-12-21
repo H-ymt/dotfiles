@@ -59,6 +59,7 @@ in
     # --- データ変換・メディア ---
     jq
     pandoc
+    wget
     # Homebrew の poppler は pdftotext 等のコマンド群を含むが、nixpkgs の
     # poppler はライブラリのみ。コマンドは poppler_utils 側にある
     poppler-utils
@@ -77,6 +78,8 @@ in
     # bunny.net の CLI（コマンド名は bunny）。安定版に未収録のため unstable から取る。
     # スキル（nix/skills.nix の bunny-cli）と版を揃える
     pkgsUnstable.bunny
+    # コマンド名は stripe。安定版は 1.37 と古いため unstable から取る
+    pkgsUnstable.stripe-cli
 
     # --- その他 ---
     btop
