@@ -473,7 +473,14 @@ in
       esac
 
       # mise
-      eval "$(mise activate zsh)"
+      # Claude Code はシェルの環境を一度取り込んで使い回すため、プロンプトごとに
+      # PATH を切り替える通常の activate では、起動時のディレクトリの版に固定される。
+      # shims はコマンドを実行するたびに、そのディレクトリの mise.toml で版を選ぶ
+      if [[ -n "$CLAUDECODE" ]]; then
+        eval "$(mise activate zsh --shims)"
+      else
+        eval "$(mise activate zsh)"
+      fi
       corepack disable pnpm 2>/dev/null
 
       # zoxide
