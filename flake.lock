@@ -143,11 +143,11 @@
     "glanz-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1795076265,
-        "narHash": "sha256-n6ed5YLZsYK/h/xwrlcfN8bSrLD64uYcYjvrTtGLzv0=",
+        "lastModified": 1797734965,
+        "narHash": "sha256-GTB+4baNV8A4VcIIaZ4153ibaU9lc2nLqenOmtAjQ1k=",
         "owner": "GLANZ-CREATIVE",
         "repo": "skills",
-        "rev": "3fb5b83143de12579b39d5ed2ce77005f2268f35",
+        "rev": "64c7d01a212a2bae8dea963c3d949521f4e4f5e6",
         "type": "github"
       },
       "original": {

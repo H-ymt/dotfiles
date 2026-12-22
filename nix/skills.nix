@@ -193,6 +193,7 @@ let
       "create-figma-components"
       "create-figma-tokens"
       "ftp-deploy-workflow"
+      "wp-migration-diagnosis"
     ]
     // fromRepo inputs.tsuzuri [ "tsuzuri" ];
 in
