@@ -123,6 +123,27 @@ let
           hash = "sha256-+AvtyONO8/TDDzSUHfBxIDj+vanP0FNsRBp+2tvUdII=";
         }
       }/skills/bunny-cli";
+      inherit (github.jakubkrehel.make-interfaces-feel-better) make-interfaces-feel-better;
+      # interfaces.dev のスキル。デザインシステム系の 2 つはサイト限定で、リポジトリにない
+      inherit (github.jakubkrehel.skills)
+        afk
+        better-accessibility
+        better-colors
+        better-interface
+        better-layout
+        better-motion
+        better-typography
+        better-ui
+        better-writing
+        break
+        build-design
+        explain-interface
+        interface-review
+        state-machine
+        upskill
+        variant
+        viewport-audit
+        ;
       inherit (github.yusukebe.ax) ax;
       inherit (github.github.gh-stack) gh-stack;
       inherit (github.nanaism.yomiyasu) yomiyasu;
@@ -148,24 +169,33 @@ let
     }
     // fromRepo inputs.h-ymt-skills [
       "clean-my-mac"
+      "customer-discovery"
+      "customer-journey"
       "doc-to-excalidraw"
       "empirical-prompt-tuning"
       "figma-bridge"
       "figma-rule"
       "github-pr-review-operation"
+      "h10o-deslop-ui"
       "h10o-figma-tidy-layers"
       "h10o-figma-to-code"
       "h10o-review"
+      "hypothesis-validation"
       "image-optimize"
       "japanese-tech-writing"
       "lighthouse-perf-report"
       "linearis"
+      "product-planning"
+      "product-scope"
+      "value-proposition"
       "xserver"
     ]
     // fromRepo inputs.glanz-skills [
       "create-figma-components"
       "create-figma-tokens"
       "ftp-deploy-workflow"
+      "port-site"
+      "wp-migration-diagnosis"
     ]
     // fromRepo inputs.tsuzuri [ "tsuzuri" ];
 in

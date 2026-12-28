@@ -51,7 +51,15 @@ in
     git-filter-repo
     gitleaks
     lazygit
-    lefthook
+    # Git フックは PATH の lefthook を node_modules のものより先に使う。
+    # npm で版を固定したプロジェクトではその版を、それ以外ではこの版を使う
+    (writeShellScriptBin "lefthook" ''
+      root="$(git rev-parse --show-toplevel 2>/dev/null)"
+      if [ -n "$root" ] && [ -x "$root/node_modules/.bin/lefthook" ]; then
+        exec "$root/node_modules/.bin/lefthook" "$@"
+      fi
+      exec ${lefthook}/bin/lefthook "$@"
+    '')
 
     # --- エディタ ---
     neovim
@@ -59,6 +67,7 @@ in
     # --- データ変換・メディア ---
     jq
     pandoc
+    wget
     # Homebrew の poppler は pdftotext 等のコマンド群を含むが、nixpkgs の
     # poppler はライブラリのみ。コマンドは poppler_utils 側にある
     poppler-utils
@@ -77,6 +86,8 @@ in
     # bunny.net の CLI（コマンド名は bunny）。安定版に未収録のため unstable から取る。
     # スキル（nix/skills.nix の bunny-cli）と版を揃える
     pkgsUnstable.bunny
+    # コマンド名は stripe。安定版は 1.37 と古いため unstable から取る
+    pkgsUnstable.stripe-cli
 
     # --- その他 ---
     btop
@@ -462,7 +473,14 @@ in
       esac
 
       # mise
-      eval "$(mise activate zsh)"
+      # Claude Code はシェルの環境を一度取り込んで使い回すため、プロンプトごとに
+      # PATH を切り替える通常の activate では、起動時のディレクトリの版に固定される。
+      # shims はコマンドを実行するたびに、そのディレクトリの mise.toml で版を選ぶ
+      if [[ -n "$CLAUDECODE" ]]; then
+        eval "$(mise activate zsh --shims)"
+      else
+        eval "$(mise activate zsh)"
+      fi
       corepack disable pnpm 2>/dev/null
 
       # zoxide

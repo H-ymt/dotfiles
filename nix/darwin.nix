@@ -60,6 +60,7 @@
       # --- AI CLI / ツール ---
       "claude"
       "codex"
+      "chatgpt"
 
       # --- 生産性 / コミュニケーション ---
       "obsidian"
