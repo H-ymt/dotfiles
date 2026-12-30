@@ -159,11 +159,11 @@
     "h-ymt-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1798351446,
-        "narHash": "sha256-V8gWvGup6/pQBJNH67z7ipz8NSf+D0wtwitU4EIoBKU=",
+        "lastModified": 1798618194,
+        "narHash": "sha256-R1EuUqT8TXSdtYoOC/+0DHm1OUY7Q6I8FCQB3/V1Gy8=",
         "owner": "H-ymt",
         "repo": "skills",
-        "rev": "e1c49d60e4734fca7c6c0cf6524410181bfb7d05",
+        "rev": "f60b5ced7f2b274719a76f1f0aecd69bbd49ce65",
         "type": "github"
       },
       "original": {
