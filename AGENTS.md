@@ -138,13 +138,6 @@ nix flake update
 
 **Nix へ移すときは、同じコミットで `mise.toml` 側の対応エントリを削除する。** 同じファイル・パッケージを両方が管理すると ownership が衝突する。移行後は `mise bootstrap --dry-run` で意図しない再配置が起きないことを確認する。
 
-## herdr の設定管理
-
-herdr のユーザー設定は `.config/herdr/config.toml`（→ `~/.config/herdr/config.toml`）で管理する。
-
-- **`config.toml` のみ管理対象。** テーマ・UI 設定が入る
-- **`session.json` / `*.log` / `*.sock` は管理しない。** ワークスペース状態・ログ・ソケットは herdr が実行時に自動生成するマシン固有物のため、`[dotfiles]` に追加しない
-
 ## nb と Obsidian vault
 
 [nb](https://github.com/xwmx/nb) は `home.packages`（`nix/home.nix`）で入れ、Obsidian vault（`~/ghq/github.com/H-ymt/obsidian`）を notebook として使う。
@@ -155,7 +148,6 @@ herdr のユーザー設定は `.config/herdr/config.toml`（→ `~/.config/herd
 ln -s ~/ghq/github.com/H-ymt/obsidian ~/.nb/obsidian
 nb use obsidian       # デフォルト notebook を vault にする
 nb set auto_sync 0    # remote が無いので自動同期は切る
-nb set editor nvim    # 既定は $EDITOR（nano）
 ```
 
 - **正本は Obsidian vault。** nb は素早いキャプチャと検索の入口にとどめる

@@ -1,11 +1,11 @@
 -- Rex の設定。
--- ペイン・タブ操作は herdr / Ghostty と同じ ctrl+b プレフィックスに揃える。
--- ctrl 単体のキー（ctrl+g/t/p/n/h/o/s/- など）は zsh・fzf・Neovim・Claude Code が使うため奪わない。
+-- ペイン・タブ操作は ctrl+b プレフィックスにまとめる。
+-- ctrl 単体のキー（ctrl+g/t/p/n/h/o/s/- など）は zsh・fzf・Claude Code が使うため奪わない。
 
 rex.mode("resize", { exclusive = true })
 
 ------------------------------------------------------------
--- プレフィックス操作（herdr の既定キーに合わせる）
+-- プレフィックス操作
 ------------------------------------------------------------
 rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
 rex.bind("ctrl+b>shift+r", "client.config.reload")
