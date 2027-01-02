@@ -138,22 +138,6 @@ nix flake update
 
 **Nix へ移すときは、同じコミットで `mise.toml` 側の対応エントリを削除する。** 同じファイル・パッケージを両方が管理すると ownership が衝突する。移行後は `mise bootstrap --dry-run` で意図しない再配置が起きないことを確認する。
 
-## nb と Obsidian vault
-
-[nb](https://github.com/xwmx/nb) は `home.packages`（`nix/home.nix`）で入れ、Obsidian vault（`~/ghq/github.com/H-ymt/obsidian`）を notebook として使う。
-設定は `~/.nb` / `~/.nbrc` の実行時状態で dotfiles 管理外。PC 移行時は `darwin-rebuild switch` の後に手で実行する。
-
-```bash
-# nb notebooks init は既存の git リポジトリを拒否するため symlink で登録する
-ln -s ~/ghq/github.com/H-ymt/obsidian ~/.nb/obsidian
-nb use obsidian       # デフォルト notebook を vault にする
-nb set auto_sync 0    # remote が無いので自動同期は切る
-```
-
-- **正本は Obsidian vault。** nb は素早いキャプチャと検索の入口にとどめる
-- **同期は yaos 一本。** nb の自動 commit とは別経路で競合しないが、nb の `sync` は使わない
-- **追加は abbr `nba`。** `Zettelkasten/FleetingNote/` へ `--title` 付きで作る（nb にフォルダの既定設定が無いため）。`--title` なしだとタイムスタンプ名になる。frontmatter は付かない
-
 ## 注意事項
 
 - **`~/.claude/settings.json` はリポジトリで管理しない。** 理由は 2 つ。`autoMode`（クライアント案件の情報を含む）は user の settings.json からしか読まれないため、public リポジトリに入れられない。また Claude Code の書き込みで symlink が通常ファイルに置き換わるという報告がある。MCP サーバーの定義は `~/.claude.json`（`claude mcp add --scope user`）に置く。settings.json の `mcpServers` は読まれない
