@@ -215,6 +215,3 @@ abbr ll="eza -l --icons"
 
 # bat abbreviations
 abbr cat="bat --paging=never"
-
-# terminal-browser abbreviations
-abbr tb="terminal-browser"
