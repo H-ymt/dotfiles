@@ -91,7 +91,6 @@ in
     killport
     uv
     mo
-    nb # 登録手順は AGENTS.md の「nb と Obsidian vault」参照
     # AI エージェントが読むコマンド出力を縮める CLI プロキシ。安定版は 0.41 と古いため unstable から取る。
     # Claude Code / Cursor へのフック登録は home.activation の registerRtkHooks で行う
     pkgsUnstable.rtk
