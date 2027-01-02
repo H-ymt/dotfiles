@@ -61,9 +61,6 @@ in
       exec ${lefthook}/bin/lefthook "$@"
     '')
 
-    # --- エディタ ---
-    neovim
-
     # --- データ変換・メディア ---
     jq
     pandoc
@@ -109,10 +106,6 @@ in
   #   リポジトリ内の実ファイルへ symlink するので書き込みが通り、編集も即反映。
   xdg.configFile = {
     # --- store 経由（書き込みなし）---
-    "ghostty" = {
-      source = ../.config/ghostty;
-      recursive = true;
-    };
     "bat" = {
       source = ../.config/bat;
       recursive = true;
@@ -124,8 +117,6 @@ in
     # starship.toml は Phase 4 で programs.starship.settings へ移した。
 
     # --- out-of-store（書き込みあり）---
-    # LazyVim が lazy-lock.json / lazyvim.json を実行時に書き換えるため store には置けない。
-    "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/nvim";
     # Karabiner-Elements の GUI が karabiner.json を書き換える（automatic_backups / assets も生成）。
     # ファイル単位で symlink すると GUI の保存で実ファイルに置き換わり、変更検知も効かない。
     # 公式の指定どおりディレクトリごと symlink する:
@@ -539,7 +530,7 @@ in
       # atuin (shell history)
       eval "$(atuin init zsh)"
 
-      # SSH: ghostty の terminfo がないサーバーでの表示崩れを防ぐ
+      # SSH: 手元の TERM の terminfo がないサーバーでの表示崩れを防ぐ
       ssh() {
         TERM=xterm-256color command ssh "$@"
       }

@@ -55,7 +55,6 @@
       # --- エディタ / ターミナル ---
       "cursor"
       "antigravity"
-      "ghostty"
 
       # --- AI CLI / ツール ---
       "claude"

@@ -11,7 +11,6 @@ minimum_release_age = "4h"
 #
 # nixpkgs 未収録のため Homebrew に残す:
 "brew:crit" = "latest"
-"brew:herdr" = "latest"
 "brew:vercel-cli" = "latest"
 # nixpkgs（unstable 含む）は 1.x 止まりで追従が遅い。mise registry の aqua backend は
 # GitHub Release の無い v2 タグに解決されて 404 になるため、ソースビルドの core formula を使う
@@ -28,24 +27,6 @@ minimum_release_age = "4h"
 # 未公開で brew bundle でも扱いに難があるため、Nix / mise とは別管理を継続する。
 
 # --- 三層のいずれでも宣言できず、手動インストールを継続するもの ---
-#
-# herdr-browser (StructuPath/herdr-browser):
-#   herdr plugin install StructuPath/herdr-browser --yes
-#   herdr のプラグイン機構で管理するため、Nix / Homebrew / mise のいずれの宣言対象にもならない。
-#   実体は ~/.config/herdr/plugins/github/ 配下に herdr 自身が commit 固定で取得する
-#   （plugin id: structupath.browser）。バージョン確認は `herdr plugin list`。
-#   依存: herdr >= 0.7.0 / Node.js >= 20 / agent-browser。
-#   agent-browser は mise.toml の [tools] で "npm:agent-browser" として宣言済みなので
-#   別途 npm install -g する必要はない（上流 README の手順との差異に注意）。
-#   PC 移行時は mise bootstrap 後に上記コマンドを手で実行する。
-#
-#   旧 terminal-browser (zenbu-labs/terminal-browser) は 2026-08-09 に本プラグインへ置き換えた。
-#   撤去済み: ~/.local/bin/terminal-browser、~/.local/share/terminal-browser、
-#   ~/.agents/skills/terminal-browser（実体）と ~/.claude ~/.codex ~/.cursor の各 symlink。
-#   上流にアンインストーラが無いため手動 rm で撤去した（installer の配置物のみが対象）。
-#   VS Code (Code - Insiders) の "terminal.integrated.enableImages": true は
-#   terminal-browser の installer が書き込んだ設定だが、herdr-browser のターミナル描画にも
-#   有効なため意図的に残している。この設定は現状 dotfiles 管理外。
 #
 # Cursor CLI (agent):
 #   curl https://cursor.com/install -fsS | bash
@@ -70,10 +51,7 @@ minimum_release_age = "4h"
 # - sheldon / zsh-abbr: sheldon は zsh-defer による遅延ロードを使っており、programs.zsh.plugins に
 #   defer 相当がないため Phase 4 でも mise に残す。zsh-abbr は sheldon 経由でロードされるので同様。
 #   .zshrc 本体は programs.zsh へ移したが、eval "$(sheldon source)" は initContent に残してある
-# - herdr: config.toml のみ管理（session.json / *.log / *.sock は実行時生成物で管理外）
 "~/.config/sheldon/plugins.toml" = { source = ".config/sheldon/plugins.toml", mode = "symlink" }
-
-"~/.config/herdr/config.toml" = { source = ".config/herdr/config.toml", mode = "symlink" }
 
 "~/.config/zsh-abbr/user-abbreviations" = { source = ".config/zsh-abbr/user-abbreviations", mode = "symlink" }
 

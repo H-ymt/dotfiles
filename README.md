@@ -31,12 +31,4 @@ mise run dotfiles:update   # bump flake inputs and apply (revert flake.lock to r
 mise bootstrap             # apply mise changes
 ```
 
-## Manual steps
-
-```sh
-herdr plugin install smarzban/herdr-file-viewer --yes
-herdr plugin install edmundmiller/herdr-plugin-hunk --yes
-herdr integration install claude
-```
-
 See [CLAUDE.md](./CLAUDE.md) for detailed rules.
